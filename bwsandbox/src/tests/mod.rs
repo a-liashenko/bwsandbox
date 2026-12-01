@@ -18,8 +18,9 @@ fn test_bwrap() {
     // Test if home dir is missing
     let args = vec!["-f", "./profiles/bwrap-no-home.toml", "--", "ls", "/home"];
     let sandbox = utils::cargo_spawn_out(args).unwrap();
-    assert!(sandbox.status.success());
-    assert!(sandbox.stdout.is_empty());
+    assert_eq!(sandbox.status.code(), Some(2)); // ls returns 2 if file missing
+    assert_eq!(sandbox.stdout, [] as [u8; 0]);
+    assert_ne!(sandbox.stderr, [] as [u8; 0]);
 
     // Test if home dir exists
     let args = vec!["-f", "./profiles/bwrap-home.toml", "--", "ls", "/"];
@@ -37,8 +38,9 @@ fn test_relative_paths_in_config() {
         "/home",
     ];
     let sandbox = utils::cargo_spawn_out(args).unwrap();
+    dbg!(sandbox.status, sandbox.stdout_str(), sandbox.stderr_str());
     assert!(sandbox.status.success());
-    assert!(sandbox.stdout.is_empty());
+    assert_eq!(sandbox.stdout, [] as [u8; 0]);
 }
 
 #[test]
