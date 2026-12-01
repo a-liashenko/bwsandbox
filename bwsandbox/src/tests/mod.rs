@@ -175,7 +175,7 @@ fn test_net_internal() {
     // Test with slirp4netns isolation
     args[1] = "./profiles/with-slirp4netns.toml";
     let output = cargo_spawn_out(args.clone()).unwrap();
-    assert!(output.stdout_str().is_empty());
+    assert_eq!(output.stdout_str(), "");
     assert!(output.stderr_str().contains("Failed to"));
 
     // Test with pasta isolation
@@ -184,7 +184,7 @@ fn test_net_internal() {
     // Unfortunatelly, --config-net + pasta rules applied a bit late in test
     args[1] = "./profiles/with-pasta.toml";
     let output = cargo_spawn_out(args).unwrap();
-    assert!(output.stdout_str().is_empty());
+    assert_eq!(output.stdout_str(), "");
     assert!(output.stderr_str().contains("Failed to"));
 }
 
@@ -201,7 +201,7 @@ fn test_app_image() {
     // Test without appimage service
     args[1] = "./profiles/bwrap-no-home.toml";
     let output = cargo_spawn_out(args.clone()).unwrap();
-    assert!(output.stdout_str().is_empty());
+    assert_eq!(output.stdout_str(), "");
 
     // Test with appimage service
     args[1] = "./profiles/with-appimage.toml";
