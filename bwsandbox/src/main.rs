@@ -1,4 +1,7 @@
-use std::process::{ExitCode, ExitStatus};
+use std::{
+    os::unix::process::ExitStatusExt,
+    process::{ExitCode, ExitStatus},
+};
 
 mod app;
 mod bwrap;
@@ -23,12 +26,28 @@ fn main() -> ExitCode {
         }
     };
 
-    if let Err(e) = run(args) {
-        print_error(&e);
-        return ExitCode::FAILURE;
-    }
+    let code = match run(args) {
+        Ok(v) if let Some(code) = v.code() => {
+            log::debug!("Sandbox exit code: {code:?}");
+            code
+        }
+        Ok(v) if let Some(signal) = v.signal() => {
+            log::debug!("Sandbox exit signal: {signal:?}");
+            signal
+        }
+        Ok(v) => {
+            log::warn!("Unknown exit status {v:?}");
+            return ExitCode::FAILURE;
+        }
+        Err(e) => {
+            print_error(&e);
+            return ExitCode::FAILURE;
+        }
+    };
 
-    ExitCode::SUCCESS
+    // Can't really fail on Unix but keep it sane
+    let code = u8::try_from(code).unwrap_or(u8::MAX);
+    ExitCode::from(code)
 }
 
 fn setup_log() {
@@ -57,6 +76,7 @@ fn print_error(e: &error::AppError) {
 
 fn print_help() -> ExitCode {
     println!("-----------------");
+    println!("Version: {}", env!("CARGO_PKG_VERSION"));
     println!("Usage: {} [--flags] -- app --arg1 arg2", utils::APP_NAME);
     println!("\t-f, --config-file  <path to profile.toml>");
     println!("\t-n, --config-name  <profile name in $XDG_CONFIG_PATH/bwsandbox>");

@@ -3,7 +3,7 @@ resolver = "3"
 members = ["bwsandbox", "bwsandbox-netns"]
 
 [workspace.package]
-version = "0.5.5"
+version = "0.5.6"
 edition = "2024"
 license = "GPL-3.0-or-later"
 
@@ -17,7 +17,7 @@ uninlined_format_args = "allow"
 rustix = { version = "1.1", default-features = false }
 serde = { version = "1.0", default-features = false }
 thiserror = { version = "2.0", default-features = false }
-toml = { version = "1.1", default-features = false }
+toml = { version = "1.2", default-features = false }
 
 [profile.release]
 lto = "fat"

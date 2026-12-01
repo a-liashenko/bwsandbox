@@ -2,7 +2,7 @@ use super::{EnvVal, TempFileVal};
 use serde::{Deserialize, Serialize};
 use std::{borrow::Cow, ffi::OsStr};
 
-#[derive(Debug, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 #[serde(tag = "type")]
 pub enum ArgVal {
@@ -38,5 +38,12 @@ impl Serialize for ArgVal {
     {
         let value = self.to_str();
         value.serialize(serializer)
+    }
+}
+
+impl From<ArgVal> for minijinja::Value {
+    fn from(value: ArgVal) -> Self {
+        let val = minijinja::value::Serde(value);
+        minijinja::Value::from(val)
     }
 }

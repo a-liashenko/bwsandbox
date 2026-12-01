@@ -35,7 +35,7 @@ pub fn temp_dir() -> &'static Path {
             log::warn!("Can't find any temp dir in {DIRS:?}, using std::env::temp_dir");
             std::env::temp_dir().to_string_lossy().into()
         });
-        assert!(!base.is_empty());
+        assert_ne!(base, "");
         PathBuf::from(base).join(format!("{APP_NAME}-workdir-{}", sandbox_id()))
     })
 }
