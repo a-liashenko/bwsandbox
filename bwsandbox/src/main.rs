@@ -76,6 +76,7 @@ fn print_error(e: &error::AppError) {
 
 fn print_help() -> ExitCode {
     println!("-----------------");
+    println!("Version: {}", env!("CARGO_PKG_VERSION"));
     println!("Usage: {} [--flags] -- app --arg1 arg2", utils::APP_NAME);
     println!("\t-f, --config-file  <path to profile.toml>");
     println!("\t-n, --config-name  <profile name in $XDG_CONFIG_PATH/bwsandbox>");
