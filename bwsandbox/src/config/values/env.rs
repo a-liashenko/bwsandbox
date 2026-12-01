@@ -1,7 +1,7 @@
 use serde::{Deserialize, de::Error};
 use std::env::VarError;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 #[repr(transparent)]
 pub struct EnvVal<T>(T);
 
